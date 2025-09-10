@@ -4,8 +4,61 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 </head>
 <body>
-    
+    <!-- Header -->
+    <header>
+        <div class="header-text">
+            <h1>Jimmy's Diner</h1>
+            <h2>The best burgers and pizzas in town</h2>
+        </div>
+    </header>
+
+    <!-- Main content -->
+    <main>
+        <h2 class="main-header-text">Our Menu</h2>
+
+         <!-- Menu Section -->
+        <section>
+
+            <!-- Each menu item as an article -->
+            <article>
+                <div class="menu-item-img">
+                    <i class="fa-solid fa-pizza-slice fa-2x"></i>
+                </div>
+                <div class="menu-item-details">
+                    <h3>Classic Burger</h3>
+                    <p>Juicy beef patty, lettuce, tomato, and special sauce.</p>
+                    <p>$10</p>
+                </div>
+                <button class="menu-add-btn" onclick="addItem('Classic Burger')">+</button>
+            </article>
+            <hr>
+            <article>
+                <div class="menu-item-img">
+                    <i class="fa-solid fa-pizza-slice fa-2x"></i>
+                </div>
+                <div class="menu-item-details">
+                    <h3>Classic Burger</h3>
+                    <p>Juicy beef patty, lettuce, tomato, and special sauce.</p>
+                    <p>$10</p>
+                </div>
+                <button class="menu-add-btn" onclick="addItem('Classic Burger')">+</button>
+            </article>
+        </section>
+    </main>
+
+    <!-- Cart Sectino -->
+    <footer>
+        <h2>Your Order</h2>
+        <ul>
+            <li>Pizza $10</li>
+            <li>Beer</li>
+        </ul>
+    </footer>
+
+    <script src="script.js"></script>
 </body>
 </html>
