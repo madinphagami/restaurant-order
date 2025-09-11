@@ -22,43 +22,45 @@
 
          <!-- Menu Section -->
         <section>
+            <div id="menu-content">
+            <!-- Each menu item as an article (Done in JS file not here)-->
 
-            <!-- Each menu item as an article -->
-            <article>
-                <div class="menu-item-img">
-                    <i class="fa-solid fa-pizza-slice fa-2x"></i>
-                </div>
-                <div class="menu-item-details">
-                    <h3>Classic Burger</h3>
-                    <p>Juicy beef patty, lettuce, tomato, and special sauce.</p>
-                    <p>$10</p>
-                </div>
-                <button class="menu-add-btn" onclick="addItem('Classic Burger')">+</button>
-            </article>
+            </div>
             <hr>
-            <article>
-                <div class="menu-item-img">
-                    <i class="fa-solid fa-pizza-slice fa-2x"></i>
-                </div>
-                <div class="menu-item-details">
-                    <h3>Classic Burger</h3>
-                    <p>Juicy beef patty, lettuce, tomato, and special sauce.</p>
-                    <p>$10</p>
-                </div>
-                <button class="menu-add-btn" onclick="addItem('Classic Burger')">+</button>
-            </article>
         </section>
     </main>
 
-    <!-- Cart Sectino -->
+    <!-- Cart Section -->
     <footer>
-        <h2>Your Order</h2>
-        <ul>
-            <li>Pizza $10</li>
-            <li>Beer</li>
-        </ul>
+        <h2 class="main-footer-text">Your Order</h2>
+
+        <div class="cart">
+            <ul class="cart-list">
+                <!-- cart items -->
+                <li>
+                    <div class="cart-item-container">
+                        <p>Pizza</p>
+                        <p>$14</p>
+                        <button class="menu-remove-btn">-</button>
+                    </div>
+                </li>
+                <li>
+                    <div class="cart-item-container">
+                        <p>Pizza</p>
+                        <p>$14</p>
+                        <button class="menu-remove-btn">-</button>
+                    </div>
+                </li>
+            </ul>
+        <hr>
+        <div class="cart-summary">
+            <div class="cart-total">
+                <p class="cart-total__label">Total Price:</p>
+                <p class="cart-total__amount">$26</p>
+            </div>
+        </div>
     </footer>
 
-    <script src="script.js"></script>
+    <script src="script.js" type="module"></script>
 </body>
 </html>
