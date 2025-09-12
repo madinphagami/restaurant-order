@@ -42,7 +42,7 @@ article {
 
 .menu-add-btn, .menu-remove-btn {
     margin-left: auto;
-    background-color: whitesmoke;
+    background-color: #e65c00;
     width: 25px;
     height: 25px;
     border: none;
@@ -51,7 +51,6 @@ article {
 }
 
 .menu-add-btn:hover, .menu-remove-btn:hover {
-  background-color: #e65c00;
   transform: scale(1.05);
 }
 

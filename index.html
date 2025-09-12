@@ -23,11 +23,11 @@
          <!-- Menu Section -->
         <section>
             <div id="menu-content">
-            <!-- Each menu item as an article (Done in JS file not here)-->
-
+            <!-- Each menu item as an article (renderd in JS file not here)-->
             </div>
-            <hr>
         </section>
+
+     <hr>
     </main>
 
     <!-- Cart Section -->
@@ -35,7 +35,7 @@
         <h2 class="main-footer-text">Your Order</h2>
 
         <div class="cart">
-            <ul class="cart-list">
+            <ul class="cart-list" id="cart-list">
                 <!-- cart items -->
                 <li>
                     <div class="cart-item-container">
@@ -44,23 +44,17 @@
                         <button class="menu-remove-btn">-</button>
                     </div>
                 </li>
-                <li>
-                    <div class="cart-item-container">
-                        <p>Pizza</p>
-                        <p>$14</p>
-                        <button class="menu-remove-btn">-</button>
-                    </div>
-                </li>
             </ul>
+        </div>
         <hr>
+
         <div class="cart-summary">
             <div class="cart-total">
                 <p class="cart-total__label">Total Price:</p>
-                <p class="cart-total__amount">$26</p>
+                <p class="cart-total__amount" id="cart-total__amount""></p>
             </div>
         </div>
     </footer>
-
     <script src="script.js" type="module"></script>
 </body>
 </html>

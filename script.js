@@ -1,11 +1,16 @@
 import { menuArray } from './data.js';
 
 const menuContent = document.getElementById('menu-content')
+const cartList = document.getElementById('cart-list')
+const cartCal = document.getElementById('cart-total__amount')
+let cart = [];
 
-function getFeedhtml (){
+// ---------- MENU RENDER ----------
+function getMenuHtml(){
     let feedHtml = '';
     menuArray.forEach(function(item){
-        feedHtml += `<article>
+        feedHtml += `
+        <article>
                 <div class="menu-item-img">
                     <p class="logo">${item.emoji}<p>
                 </div>
@@ -21,8 +26,70 @@ function getFeedhtml (){
     return feedHtml
 }
 
-function render(){
-    menuContent.innerHTML = getFeedhtml()
+function renderMenu(){
+    menuContent.innerHTML = getMenuHtml()
+};
+
+// ---------- CART RENDER ----------
+function renderCart(){
+    if(cart.length === 0){
+        cartList.innerHTML = `
+    <li>
+        <div class="cart-item-container">
+            <p>Your cart is empty</p>
+        </div>
+    </li>`
+        cartCal.textContent = "$ " + 0;
+        return;
+    }
+
+    cartList.innerHTML = '';
+    let cartTotal = 0
+    cart.forEach(function(item, index){
+        cartList.innerHTML += `
+    <li>
+        <div class="cart-item-container">
+            <p>${item.name}</p>
+            <p>$${item.price}</p>
+            <button class="menu-remove-btn" data-index="${index}">-</button>
+        </div>
+    </li>`
+        cartTotal += item.price
+    })
+
+    cartCal.textContent = "$ " + cartTotal
 }
 
-render()
+// ---------- CART LOGIC ----------
+function addItem(itemName){
+    const menuItem = menuArray.find(m => m.name === itemName);
+    cart.push({
+        name: menuItem.name,
+        price: menuItem.price
+    })
+    renderCart()
+}
+
+function removeItem(index){
+    cart.splice(index, 1)
+    renderCart()
+}
+
+// ---------- EVENT HANDLERS ----------
+menuContent.addEventListener('click', function(e){
+    if (e.target.classList.contains('menu-add-btn')){
+        const targetItem =  e.target.dataset.item;
+        addItem(targetItem)
+    }
+})
+
+cartList.addEventListener('click', (e) => {
+    if (e.target.classList.contains('menu-remove-btn')) {
+        const index = e.target.dataset.index;
+        removeItem(index);
+    }
+})
+
+// ---------- INIT ----------
+renderMenu()
+renderCart()
